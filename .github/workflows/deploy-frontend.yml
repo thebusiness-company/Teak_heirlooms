@@ -1,0 +1,151 @@
+name: Deploy Customer Frontend
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-frontend-production
+  cancel-in-progress: false
+
+env:
+  IMAGE_NAME: ${{ secrets.DOCKER_USERNAME }}/teakheirlooms-frontend
+  VITE_BASE_URL: https://teakheirlooms.com
+  DEPLOY_DIR: /opt/teakheirlooms/deployment
+
+jobs:
+  build-and-push:
+    name: Lint, Build & Push Image
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    outputs:
+      image_tag: ${{ steps.meta.outputs.tag }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Enforce ESLint baseline (fail on new regressions, track pre-existing debt)
+        run: |
+          node -e '
+            const { execSync } = require("child_process");
+            let raw = "";
+            try {
+              raw = execSync("npx eslint src --format json", { encoding: "utf8", maxBuffer: 20 * 1024 * 1024 });
+            } catch (err) {
+              raw = err.stdout || "";
+            }
+            const results = JSON.parse(raw);
+            const totalErrors = results.reduce((s, r) => s + r.errorCount, 0);
+            const totalWarnings = results.reduce((s, r) => s + r.warningCount, 0);
+            const BASELINE_ERRORS = 71;
+            console.log(`ESLint baseline report: ${totalErrors} errors (baseline <= ${BASELINE_ERRORS}), ${totalWarnings} warnings`);
+            if (totalErrors > BASELINE_ERRORS) {
+              console.error(`ESLint errors (${totalErrors}) exceeded baseline (${BASELINE_ERRORS}). Fix new lint errors before deploying.`);
+              process.exit(1);
+            }
+          '
+          CHANGED_FILES="$(git diff --name-only --diff-filter=ACMR HEAD~1 HEAD -- 'src/*.js' 'src/*.jsx' 'src/**/*.js' 'src/**/*.jsx' || true)"
+          if [ -n "$CHANGED_FILES" ]; then
+            echo "Running strict ESLint on changed files: $CHANGED_FILES"
+            npx eslint $CHANGED_FILES
+          fi
+
+      - name: Build production bundle
+        run: npm run build
+
+      - name: Verify production bundle output
+        run: |
+          test -f dist/index.html
+          if grep -rn "http://127.0.0.1:8000" dist/assets/; then
+            echo "::error::Localhost API fallback leaked into production bundle"
+            exit 1
+          fi
+
+      - name: Set immutable image tag
+        id: meta
+        run: echo "tag=sha-${GITHUB_SHA::12}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - name: Build and push Docker image (linux/amd64)
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          platforms: linux/amd64
+          push: true
+          tags: ${{ env.IMAGE_NAME }}:${{ steps.meta.outputs.tag }}
+          build-args: |
+            VITE_BASE_URL=${{ env.VITE_BASE_URL }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  deploy-ec2:
+    name: Deploy Frontend to EC2
+    needs: build-and-push
+    if: ${{ github.event_name == 'workflow_dispatch' && vars.ENABLE_EC2_CD == 'true' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Configure SSH with verified host key
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "${{ secrets.EC2_SSH_KEY }}" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf '%s\n' "${{ secrets.EC2_SSH_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+
+      - name: Deploy frontend service on EC2
+        run: |
+          ssh -i ~/.ssh/id_deploy -o BatchMode=yes -o StrictHostKeyChecking=yes \
+            "${{ secrets.EC2_USER }}@${{ secrets.EC2_HOST }}" \
+            "${{ env.DEPLOY_DIR }}/scripts/deploy-frontend.sh ${{ needs.build-and-push.outputs.image_tag }}"
+
+      - name: Clean up SSH key
+        if: always()
+        run: rm -f ~/.ssh/id_deploy
+
+  deployment-skipped-notice:
+    name: EC2 Deployment Gate Summary
+    needs: build-and-push
+    if: ${{ needs.build-and-push.result == 'success' && (github.event_name != 'workflow_dispatch' || vars.ENABLE_EC2_CD != 'true') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - name: Report skipped EC2 deployment
+        run: |
+          {
+            echo "### Customer Frontend — Image Built & Pushed (EC2 Deployment Skipped)"
+            echo ""
+            echo "- **Published Image:** \`${{ env.IMAGE_NAME }}:${{ needs.build-and-push.outputs.image_tag }}\`"
+            echo "- **Trigger Event:** \`${{ github.event_name }}\`"
+            echo "- **ENABLE_EC2_CD:** \`${{ vars.ENABLE_EC2_CD || 'unset' }}\`"
+            echo "- **Deployment Status:** Skipped. EC2 deployment runs only on manual \`workflow_dispatch\` when repository variable \`ENABLE_EC2_CD\` is \`true\`."
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -76,6 +76,7 @@ const OrderAddressPage = () => {
       const orderResponse = await api.post("create_order/", {
         cart_code,
         amount: totalAmount,
+        address: addressData,
       });
 
       const loadScript = (src) =>
@@ -156,6 +157,7 @@ const OrderAddressPage = () => {
         onSubmit={handleAddressSubmit}
         selectedAddress={selectedAddress}
         isNewAddress={isNewAddress}
+        isProcessing={isProcessingPayment}
         handleDeleteAddress={handleDeleteAddress}
       />
     </div>

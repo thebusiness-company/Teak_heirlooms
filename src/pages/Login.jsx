@@ -47,8 +47,7 @@ const Login = () => {
       const from = location.state?.from?.pathname || "/";
       navigate(from, { replace: true });
 
-    } catch (err) {
-      console.log(err);
+    } catch {
       setError("Invalid email or password");
     } finally {
       setIsLoading(false);
@@ -57,24 +56,20 @@ const Login = () => {
 
   const googleLogin = useGoogleLogin({
     onSuccess: async (tokenResponse) => {
-      console.log("googleAccessToken", tokenResponse.access_token);
-
     try {
       const res = await axios.post(`${API_URL}/api/rest-auth/google/`, {
         access_token: tokenResponse.access_token,
       });
-      console.log("google Login response:",res.data);
       localStorage.setItem("access", res.data.access);
-      localStorage.setItem("refresh",res.data.refresh);
+      localStorage.setItem("refresh", res.data.refresh);
 
         setIsAuthenticated(true);
-        getuser();
+        await getuser();
         setError("");
 
         const from = location.state?.from?.pathname || "/";
         navigate(from, { replace: true });
-      } catch (err) {
-        console.error("Google login error:", err);
+      } catch {
         setError("Google login failed");
       }
     },
