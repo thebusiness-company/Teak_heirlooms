@@ -1,4 +1,4 @@
-import Img from '../../assets/images/design/DesignBanner.webp';
+import Img from '../../assets/images/design/designbanner.webp';
 import logo from '../../assets/images/logo.png';
 import { useNavigate } from 'react-router-dom';
 
