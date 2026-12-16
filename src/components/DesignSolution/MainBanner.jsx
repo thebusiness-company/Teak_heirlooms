@@ -33,22 +33,22 @@ const MainBanner = () => {
   return (
     <div className="relative w-full">
       {/* Text Section */}
-      <div className="bg-white text-center py-10 px-4 w-full max-w-[90%] mx-auto">
-        <h2 className="text-3xl md:text-4xl xl:text-5xl 2xl:text-6xl font-infant font-bold text-[#3B493F] mb-6 lg:mb-8">
+      <div className="bg-white text-center py-10 2xl:py-14 px-4 w-full max-w-[90%] mx-auto">
+        <h2 className="text-3xl md:text-4xl xl:text-5xl 2xl:text-6xl font-infant font-bold text-[#3B493F] mb-6 lg:mb-8 2xl:mb-10">
           Why Choose us?
         </h2>
-        <p className="text-[#3B493F] mt-2 text-sm sm:text-base md:text-lg">
+        <p className="text-[#3B493F] mt-2 text-sm sm:text-base md:text-lg 2xl:text-2xl">
           At Teak Heirlooms, we believe that furniture should be personal,
           soulful, and built to last. Each piece we create begins with a
           conversation and ends in a masterpiece tailored just for you.
         </p>
-        <p className="text-[#3B493F] mt-2 text-sm sm:text-base md:text-lg">
+        <p className="text-[#3B493F] mt-2 text-sm sm:text-base md:text-lg 2xl:text-2xl">
           We're not here to mass produce. We're here to preserve the art of
           making. From selecting the finest teak to working with seasoned
           artisans, we obsess over every grain and groove—because details make
           the difference
         </p>
-        <p className="text-[#3B493F] mt-2 text-sm sm:text-base md:text-lg">
+        <p className="text-[#3B493F] mt-2 text-sm sm:text-base md:text-lg 2xl:text-2xl">
           While trends come and go, your story doesn't. We design furniture that
           fits your life now—and becomes part of your legacy later. When you
           choose us, you're choosing meaning over mass, depth over decor.

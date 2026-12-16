@@ -31,6 +31,7 @@ import OrderDetails from "./components/order/OrderDetails";
 import ShippingandDelivery from "./pages/ShippingandDelivery";
 import TermsAndConditions from "./pages/TermsAndConditions";
 import Campaign from "./pages/campaign/Campaign";
+import InteriorDesign from "./components/InteriorDesign/InteriorDesign"
 
 function App() {
   const[numCartItems, setNumCartItems] = useState(0);
@@ -63,7 +64,7 @@ function App() {
             <Route path="*" element={<NotFoundPage/>} />
             <Route path="shop" element={<ShopPage/>}/>
             <Route path="RDship" element={<RTShipPage/>}/>
-            <Route path="design_solution" element={<DesignSolution/>}/>
+            <Route path="design-solution" element={<DesignSolution/>}/>
             <Route path="Bfurniture" element={<BeSpokePage/>}/>
             <Route path="/Category/:category" element={<Category/>}/>
             <Route path="/Subcategory" element={<SubCategoryProducts />} />
@@ -85,6 +86,7 @@ function App() {
             <Route path="/shipping-delivery" element={< ShippingandDelivery/>} />
             <Route path="/terms" element={< TermsAndConditions/>} />
             <Route path="/campaign" element={< Campaign />} />
+            <Route path="/interior-design" element={< InteriorDesign />} />
             
           </Route>
         </Routes>

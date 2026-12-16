@@ -118,111 +118,132 @@ const Signup = () => {
   };
 
   return (
-    <div className="h-screen w-full bg-[#FFF1DF] flex items-center justify-center">
-      <section className="relative flex flex-col bg-white md:flex-row items-center justify-between w-full max-w-7xl mx-auto rounded-4xl my-1 px-4 md:px-8">
-        <div className="relative p-8 w-full lg:w-1/2 z-10">
-          <h2 className="text-2xl font-semibold text-center mb-4">Create your account</h2>
+    <div className="min-h-screen w-full bg-[#FFF1DF] flex items-center justify-center py-6 xl:py-10  overflow-x-hidden">
+      <section className="bg-white grid grid-cols-1 lg:grid-cols-2 w-full max-w-[92%] 2xl:max-w-[80%] mx-auto rounded-4xl my-1 px-4 md:px-8">
+        <div className="p-8 w-full z-10">
+          <div className="w-full xl:w-full xl:max-w-[80%] xl:mx-auto">
+            <h2 className="text-2xl 2xl:text-4xl font-semibold text-center mb-4">
+              Create your account
+            </h2>
 
-          <div className="flex justify-center items-center">
-            <button
-            onClick={googleSignup}
-            className="flex items-center space-x-4 border px-4 lg:px-8 py-2 rounded-full cursor-pointer"
-            >
-            <span>Sign up with Google</span>
-            <img src={google} alt="Google" className="w-5 h-5" />
-            </button>
-          </div>
+            <div className="flex justify-center items-center">
+              <button
+                onClick={googleSignup}
+                className="flex items-center space-x-4 border px-4 lg:px-8 py-2 rounded-full cursor-pointer"
+              >
+                <span>Sign up with Google</span>
+                <img src={google} alt="Google" className="w-5 h-5" />
+              </button>
+            </div>
 
             {/* Divider */}
-          <div className="flex items-center my-4">
-            <hr className="w-full border-[#9C0300]" />
-            <span className="px-2 text-[#3B493F]">or</span>
-            <hr className="w-full border-[#9C0300]" />
+            <div className="flex items-center my-4">
+              <hr className="w-full border-[#9C0300]" />
+              <span className="px-2 text-[#3B493F]">or</span>
+              <hr className="w-full border-[#9C0300]" />
+            </div>
+
+            {/* Error Display */}
+            {error && <p className="text-red-600 text-center">{error}</p>}
+            {passwordErrors.length > 0 && (
+              <ul className="text-red-600 text-sm list-disc list-inside mb-2">
+                {passwordErrors.map((err, idx) => (
+                  <li key={idx}>{err}</li>
+                ))}
+              </ul>
+            )}
+
+            <form onSubmit={handleSubmit}>
+              <p>User Name</p>
+              <input
+                type="text"
+                name="username"
+                value={formData.username}
+                placeholder="User Name"
+                className="border border-[#3B493F] p-2 rounded-full w-full my-2"
+                onChange={handleChange}
+                required
+              />
+              <p>Email</p>
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                placeholder="Your Email"
+                className="border border-[#3B493F] p-2 rounded-full w-full my-2"
+                onChange={handleChange}
+                required
+              />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <p className="my-2">Password</p>
+                  <input
+                    type="password"
+                    name="password1"
+                    value={formData.password1}
+                    placeholder="Password"
+                    className="border border-[#3B493F] p-2 rounded-full"
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+                <div>
+                  <p className="my-2">Re-enter Password</p>
+                  <input
+                    type="password"
+                    name="password2"
+                    value={formData.password2}
+                    placeholder="Re-enter Password"
+                    className="border border-[#3B493F] p-2 rounded-full"
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-center">
+                <input
+                  type="checkbox"
+                  className="mr-2 accent-[#9C0300]"
+                  required
+                />
+                <span className="text-sm">
+                  <span className="text-[#3B493F]">I agree to the </span>{" "}
+                  <a href="#" className="text-[#9C0300] underline">
+                    Teak Heirlooms Policy
+                  </a>
+                  .
+                </span>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full bg-[#3B493F] text-white py-2 rounded-2xl mt-4 hover:bg-green-900 cursor-pointer transition-colors"
+                disabled={loading}
+              >
+                {loading ? "Signing up..." : "Signup"}
+              </button>
+            </form>
+
+            <p className="text-center text-sm mt-4">
+              <span className="text-[#3B493F]">Already have an account? </span>
+              <Link to="/login" className="text-[#9C0300] underline">
+                Login
+              </Link>
+            </p>
           </div>
-
-          {/* Error Display */}
-          {error && <p className="text-red-600 text-center">{error}</p>}
-          {passwordErrors.length > 0 && (
-            <ul className="text-red-600 text-sm list-disc list-inside mb-2">
-              {passwordErrors.map((err, idx) => (
-                <li key={idx}>{err}</li>
-              ))}
-            </ul>
-          )}
-
-          <form onSubmit={handleSubmit}>
-            <p>User Name</p>
-            <input
-              type="text"
-              name="username"
-              value={formData.username}
-              placeholder="User Name"
-              className="border border-[#3B493F] p-2 rounded-full w-full my-2"
-              onChange={handleChange}
-              required
-            />
-            <p>Email</p>
-            <input
-              type="email"
-              name="email"
-              value={formData.email}
-              placeholder="Your Email"
-              className="border border-[#3B493F] p-2 rounded-full w-full my-2"
-              onChange={handleChange}
-              required
-            />
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <div>
-              <p className="my-2">Password</p>
-              <input
-                type="password"
-                name="password1"
-                value={formData.password1}
-                placeholder="Password"
-                className="border border-[#3B493F] p-2 rounded-full"
-                onChange={handleChange}
-                required
-              />
-              </div>
-              <div>
-              <p className="my-2">Re-enter Password</p>
-              <input
-                type="password"
-                name="password2"
-                value={formData.password2}
-                placeholder="Re-enter Password"
-                className="border border-[#3B493F] p-2 rounded-full"
-                onChange={handleChange}
-                required
-              />
-              </div>
-            </div>
-
-            <div className="mt-4 flex items-center">
-              <input type="checkbox" className="mr-2 accent-[#9C0300]" required />
-              <span className="text-sm">
-               <span className="text-[#3B493F]">I agree to the </span> <a href="#" className="text-[#9C0300] underline">Teak Heirlooms Policy</a>.
-              </span>
-            </div>
-
-            <button
-              type="submit"
-              className="w-full bg-[#3B493F] text-white py-2 rounded-2xl mt-4 hover:bg-green-900 cursor-pointer transition-colors"
-              disabled={loading}
-            >
-              {loading ? "Signing up..." : "Signup"}
-            </button>
-          </form>
-
-          <p className="text-center text-sm mt-4">
-            <span className="text-[#3B493F]">Already have an account? </span><Link to="/login" className="text-[#9C0300] underline">Login</Link>
-          </p>
         </div>
 
         {/* Image */}
-        <div className="absolute right-2 top-1/2 transform -translate-y-1/2 w-3/5 md:w-2/5 z-0 hidden lg:block">
-          <img src={img} alt="Design" className="lg:w-80 h-auto object-cover" />
+        <div className="hidden lg:flex items-center justify-center">
+          <div className="w-[90%] xl:w-[80%] flex justify-center">
+            <img
+              src={img}
+              alt="Design"
+              className="h-full 2xl:max-h-[650px] object-cover"
+            />
+          </div>
         </div>
       </section>
     </div>

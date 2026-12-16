@@ -88,7 +88,7 @@ const DBASection = () => {
       <h2 className="mx-4 text-3xl md:text-4xl xl:text-5xl 2xl:text-6xl font-bold text-[#3b493f] font-infant tracking-wide">
         The Design & Build Advantage
       </h2>
-      <p className="text-gray-600 mt-4 mx-4">
+      <p className="text-[#3B493F] 2xl:text-2xl mt-4 mx-4">
         Your vision, our craftsmanship – thoughtful design meets timeless,
         bespoke living experiences
       </p>

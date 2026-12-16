@@ -13,7 +13,7 @@ const CustomPrevArrow = ({ onClick }) => (
   <button
     onClick={onClick}
     aria-label="Previous Slide"
-    className="absolute -left-[11px] md:left-[2px] top-[85px] md:top-[145px] lg:top-[105px] xl:top-[125px] 2xl:top-[185px] transform -translate-y-1/2 z-10 bg-white p-2 shadow-md cursor-pointer"
+    className="absolute -left-[11px] md:left-[2px] top-[85px] md:top-[165px] lg:top-[105px] xl:top-[125px] 2xl:top-[185px] transform -translate-y-1/2 z-10 bg-white p-2 shadow-md cursor-pointer"
   >
     <img src={LeftArrow} alt="Previous" className="w-5 h-5 md:w-6 md:h-6" />
   </button>
@@ -23,7 +23,7 @@ const CustomNextArrow = ({ onClick }) => (
   <button
     onClick={onClick}
     aria-label="Next Slide"
-    className="absolute -right-[11px] md:right-[2px] top-[85px] md:top-[145px] lg:top-[105px] xl:top-[125px] 2xl:top-[185px] transform -translate-y-1/2 z-10 bg-white p-2 shadow-md cursor-pointer"
+    className="absolute -right-[11px] md:right-[2px] top-[85px] md:top-[165px] lg:top-[105px] xl:top-[125px] 2xl:top-[185px] transform -translate-y-1/2 z-10 bg-white p-2 shadow-md cursor-pointer"
   >
     <img src={RightArrow} alt="Next" className="w-5 h-5 md:w-6 md:h-6" />
   </button>

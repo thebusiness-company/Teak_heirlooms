@@ -1,11 +1,11 @@
-import Img from '../../assets/images/design/DesignBanner.webp';
+import Img from '../../assets/images/design/designbanner.webp';
 import logo from '../../assets/images/logo.png';
 import { useNavigate } from 'react-router-dom';
 
 const DesignBanner = () => {
   const navigate = useNavigate();
   return (
-    <div className="relative w-full h-[500px] md:h-[600px] lg:h-[700px]">
+    <div className="relative w-full h-[500px] md:h-[600px] lg:h-[700px] 2xl:h-[900px]">
       {/* Background Image */}
       <img
         src={Img}
@@ -18,7 +18,7 @@ const DesignBanner = () => {
 
       {/* Consultation Button */}
       <button
-        className="absolute bottom-10 left-5 md:left-10 bg-[#9C0300] text-white px-4 py-2 md:px-6 rounded-full font-semibold shadow-md hover:bg-red-700 text-sm md:text-base cursor-pointer"
+        className="absolute bottom-10 2xl:bottom-30 left-5 md:left-10 2xl:left-40 bg-[#9C0300] text-white px-4 py-2 2xl:py-3 md:px-6 2xl:px-8 rounded-full font-semibold shadow-md hover:bg-red-700 text-sm md:text-base 2xl:text-xl tracking-wide cursor-pointer"
         onClick={() => navigate("/contact")}
       >
         BOOK A CONSULTATION
