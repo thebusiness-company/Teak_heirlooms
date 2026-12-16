@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { Link, replace, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import img from "../assets/images/signupnew.webp";
 import google from "../assets/images/google.svg";
-import facebook from "../assets/images/facebook.svg";
 import axios from "axios";
 import { BASEURL, API_URL} from "../api";
 import { useGoogleLogin } from "@react-oauth/google";
@@ -61,20 +60,17 @@ const Signup = () => {
 
    const googleSignup = useGoogleLogin({
       onSuccess: async (tokenResponse) =>{
-        console.log("googleAccessToken", tokenResponse.access_token);
         try{
           const res = await axios.post(`${API_URL}/api/rest-auth/google/`,{
             access_token: tokenResponse.access_token,
           });
-          console.log("Google signup response",res.data);
           localStorage.setItem("access",res.data.access);
           localStorage.setItem("refresh",res.data.refresh);
           setIsAuthenticated(true);
           await getuser();
           const from = "/";
           navigate(from,{replace: true})
-        } catch (err){
-          console.error("Google Signup Error:", err);
+        } catch {
           setError("Google signup failed");
         }
       },
