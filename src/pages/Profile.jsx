@@ -1,5 +1,5 @@
-import { useEffect, useState, useContext } from "react";
-import { AuthContext } from "../context/AuthContext";
+import { useCallback, useEffect, useState, useContext } from "react";
+import { AuthContext } from "../context/auth-context";
 import api, { API_URL } from "../api";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
@@ -50,11 +50,7 @@ const Profile = () => {
     postalCode: data.zip_code || "",
   });
 
-  useEffect(() => {
-    fetchProfile();
-  }, []);
-
-  const fetchProfile = async () => {
+  const fetchProfile = useCallback(async () => {
     setLoading(true);
     try {
       const res = await api.get("profile/");
@@ -68,7 +64,11 @@ const Profile = () => {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    fetchProfile();
+  }, [fetchProfile]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;

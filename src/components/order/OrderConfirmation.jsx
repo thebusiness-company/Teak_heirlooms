@@ -33,7 +33,7 @@ const OrderConfirmation = () => {
         Order confirmed!
       </h1>
       <p className="text-center mb-8 md:mb-12">
-        Thank you for your purchase. Your order has been received and it's been processed.
+        Thank you for your purchase. Your order has been received and it&apos;s been processed.
       </p>
 
       <div className="grid grid-cols-2 gap-2 md:gap-6 pb-6 w-full px-2">

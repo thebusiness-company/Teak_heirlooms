@@ -1,4 +1,3 @@
-import react from "react";
 import intro1 from "../../assets/images/interiordesign/intro1.webp";
 import intro2 from "../../assets/images/interiordesign/intro2.webp";
 

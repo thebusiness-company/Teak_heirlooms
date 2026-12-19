@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import PropTypes from "prop-types";
 
 const TIMELINE_OPTIONS = [
   "Immediate",
@@ -240,3 +241,9 @@ export default function InteriorContactForm( { contactRef } ) {
     </div>
   );
 }
+
+InteriorContactForm.propTypes = {
+  contactRef: PropTypes.shape({
+    current: PropTypes.instanceOf(Element),
+  }),
+};

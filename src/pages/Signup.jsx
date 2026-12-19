@@ -5,7 +5,7 @@ import google from "../assets/images/google.svg";
 import axios from "axios";
 import { BASEURL, API_URL} from "../api";
 import { useGoogleLogin } from "@react-oauth/google";
-import { AuthContext } from "../context/AuthContext";
+import { AuthContext } from "../context/auth-context";
 import { useContext } from "react";
 
 const validatePassword = (password) => {

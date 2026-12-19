@@ -37,8 +37,6 @@ const BestSeller = () => {
   // Filter only top-selling products
   const topSellingProducts = products?.filter((product) => product.topselling) || [];
 
-  // Hide arrows if there are fewer than 4 products
-  const showArrows = topSellingProducts.length >= 4;
   const productCount = topSellingProducts.length;
 
 const settings = {

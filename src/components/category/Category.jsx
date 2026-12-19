@@ -2,7 +2,6 @@ import { useParams } from 'react-router-dom';
 import Banner from "./Banner";
 import SubCategory from "./SubCategory";
 import { useSubCategories } from "../../Hooks/useCategories";
-import { useEffect } from 'react';
 
 
 const formatCategoryName = (category) => {

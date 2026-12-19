@@ -37,7 +37,7 @@ const AboutUs = () => {
         <p className="text-sm md:text-base 2xl:text-xl w-full lg:max-w-[85%] mx-auto mt-2 md:mt-4 lg:mt-6">
           We build with teak because it honors both form and function. We design
           with heart because we know your home deserves nothing less. And we
-          obsess over detail because premium isn't a label—it’s how we work.
+          obsess over detail because premium isn&apos;t a label—it’s how we work.
         </p>
         <p className="text-sm md:text-base 2xl:text-xl w-full lg:max-w-[85%] mx-auto mt-2">
           With roots in tradition and eyes on the future, we don’t just make

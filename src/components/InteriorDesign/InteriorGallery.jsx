@@ -1,5 +1,5 @@
-import React from 'react';
 import { useState, useEffect, useRef } from "react";
+import PropTypes from "prop-types";
 import Slider from "react-slick";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -404,5 +404,19 @@ const InteriorGallery = ( { galleryRef } ) => {
     </div>
   );
 }
+
+Photo.propTypes = {
+  src: PropTypes.string,
+  alt: PropTypes.string.isRequired,
+  index: PropTypes.number,
+  eager: PropTypes.bool,
+  className: PropTypes.string,
+};
+
+InteriorGallery.propTypes = {
+  galleryRef: PropTypes.shape({
+    current: PropTypes.instanceOf(Element),
+  }),
+};
 
 export default InteriorGallery;

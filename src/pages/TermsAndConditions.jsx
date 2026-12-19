@@ -1,4 +1,3 @@
-import React from 'react';
 import { useEffect } from "react";
 import img from '../assets/images/terms.webp';
 
@@ -31,11 +30,11 @@ const TermsAndConditions = () => {
               YOUR USE OF THIS WEBSITE IS GOVERNED BY THESE TERMS & CONDITIONS
             </h3>
             <p>
-              These terms and conditions of use ("Terms of Use" or “Terms”) of
+              These terms and conditions of use (&quot;Terms of Use&quot; or “Terms”) of
               the website http://www.teakheirlooms.com/ (hereinafter referred to
               as “Website”) between Teak Heirlooms, a sole proprietary concern (
               including its successors and assigns) and the users of the Website
-              ("You" or "Your" or "Yourself" or "User") describe the terms on
+              (&quot;You&quot; or &quot;Your&quot; or &quot;Yourself&quot; or &quot;User&quot;) describe the terms on
               which Teak Heirlooms offers You access to the Website.
             </p>
             <p>
@@ -53,7 +52,7 @@ const TermsAndConditions = () => {
               immediately upon being posted on the Website. Each time you use
               the Website, you should review the current Terms & Conditions. You
               can determine when these Terms & Conditions were last revised by
-              referring to the "LAST UPDATED" legend at the top of these Terms &
+              referring to the &quot;LAST UPDATED&quot; legend at the top of these Terms &
               Conditions.
             </p>
             <p>
@@ -402,7 +401,7 @@ const TermsAndConditions = () => {
             Custom made orders begin production immediately upon placement of
             the order and are built to your specifications. They cannot be
             cancelled, changed, returned or refunded at any time. THERE IS NO
-            'CHANGE OF HEART' RETURN/ EXCHANGE POLICY available.
+            &apos;CHANGE OF HEART&apos; RETURN/ EXCHANGE POLICY available.
           </p>
           <p>
             We request the customer to personally be present during delivery to
@@ -416,20 +415,20 @@ const TermsAndConditions = () => {
           <p>
             Beyond the standard delivery timelines, Teak Heirlooms offers an
             additional 2 weeks grace period in the event of your inability to
-            accept the order. However, after this 2 week period, a 'Holding
-            Cost' or 'Delayed Delivery Cost' will be charged on your total order
+            accept the order. However, after this 2 week period, a &apos;Holding
+            Cost&apos; or &apos;Delayed Delivery Cost&apos; will be charged on your total order
             value at a rate determined by Teak Heirlooms. A detailed breakup of
             the Holding Cost or any other additional charges will be sent to
             your e-mail ID.
           </p>
           <p>
-            The 'Holding Cost' is calculated at the rate of 5% against the total
+            The &apos;Holding Cost&apos; is calculated at the rate of 5% against the total
             value of the order.
           </p>
           <p>
             Applicable GST for storage/ holding charges will be charged. The
             same policy will also be applicable for partial orders withheld in
-            our facility on your request. The 'Holding Cost' have to be paid
+            our facility on your request. The &apos;Holding Cost&apos; have to be paid
             for, before dispatch your order from the Teak Heirlooms warehouse.
           </p>
         </section>
@@ -495,9 +494,9 @@ const TermsAndConditions = () => {
             another; communicating, transmitting, or transferring (by any means)
             information or software derived from the Website to foreign
             countries or certain foreign nations in violation of Indian export
-            control laws; attempting to interfere in any way with the Website's
+            control laws; attempting to interfere in any way with the Website&apos;s
             or Teak Heirlooms’ networks or network security, or attempting to
-            use the Website's service to gain unauthorized access to any other
+            use the Website&apos;s service to gain unauthorized access to any other
             computer system.
           </p>
         </section>
@@ -508,7 +507,7 @@ const TermsAndConditions = () => {
           <p>
             All content included on the Website, such as text, graphics, logos,
             images, audio clips, video, data, music, software and other material
-            (collectively "Content"), is owned or licensed property of Teak
+            (collectively &quot;Content&quot;), is owned or licensed property of Teak
             Heirlooms and is protected by Intellectual Property laws. The
             collection, arrangement, and assembly of all content on the Website
             are the exclusive property of Teak Heirlooms and protected by Indian
@@ -561,8 +560,8 @@ const TermsAndConditions = () => {
             Logistics, unless otherwise specified.
           </p>
           <p>
-            Shipping timeline provided for all the products tagged 'Ready to
-            Ship' (ONLY) will have an expediated delivery timeline of 7-10 days
+            Shipping timeline provided for all the products tagged &apos;Ready to
+            Ship&apos; (ONLY) will have an expediated delivery timeline of 7-10 days
             and this is only an estimation; shipment timing may vary depending
             on the production schedule and logistics schedule. There may be some
             unforeseen circumstances that may lead to delays.
@@ -588,7 +587,7 @@ const TermsAndConditions = () => {
             THE Website AND ALL INFORMATION, CONTENT, MATERIALS AND OTHER
             PRODUCTS, SERVICES AND USER CONTENT INCLUDED ON OR OTHERWISE MADE
             AVAILABLE TO YOU THROUGH THE Website ARE PROVIDED BY TEAK HEIRLOOMS
-            ON AN "AS IS," "AS AVAILABLE" BASIS, WITHOUT REPRESENTATIONS OR
+            ON AN &quot;AS IS,&quot; &quot;AS AVAILABLE&quot; BASIS, WITHOUT REPRESENTATIONS OR
             WARRANTIES OF ANY KIND. TEAK HEIRLOOMS MAKES NO REPRESENTATIONS OR
             WARRANTIES OF ANY KIND, EXPRESS OR IMPLIED, AS TO THE OPERATION OF
             THE Website OR THE INFORMATION, THE ACCURACY OR COMPLETENESS OF

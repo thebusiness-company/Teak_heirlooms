@@ -4,7 +4,7 @@ import { NavLink, useNavigate, Link } from "react-router-dom";
 import Logo from "../../assets/images/logo.png";
 import cart from "../../assets/images/cart1.svg";
 import profile from "../../assets/images/profile1.svg";
-import { AuthContext } from "../../context/AuthContext";
+import { AuthContext } from "../../context/auth-context";
 import { Menu, X } from "lucide-react";
 
 const Navbar = ({ numCartItems }) => {

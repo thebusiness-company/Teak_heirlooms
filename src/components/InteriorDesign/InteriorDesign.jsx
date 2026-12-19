@@ -1,5 +1,4 @@
-import React from 'react';
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useRef } from "react";
 import InteriorHero from "./InteriorHero";
 import InteriorIntroduction from './InteriorIntroduction';
 import InteriorGallery from "./InteriorGallery";

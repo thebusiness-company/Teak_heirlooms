@@ -1,7 +1,6 @@
-import { createContext,useContext,useRef } from "react";
+import { useRef } from "react";
 import PropTypes from "prop-types";
-
-const ScrollContext = createContext();
+import { ScrollContext } from "./scroll-context";
  
 const ScrollProvider = ({ children }) => {
   const storeRef = useRef(null);
@@ -29,8 +28,6 @@ const ScrollProvider = ({ children }) => {
   );
 };
 
- export const useScroll = () => useContext(ScrollContext);
- 
 ScrollProvider.propTypes = {
   children: PropTypes.node.isRequired,
 };

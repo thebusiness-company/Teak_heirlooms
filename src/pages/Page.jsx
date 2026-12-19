@@ -1,11 +1,10 @@
 import { useEffect } from "react";
-import { useScroll } from "../context/ScrollContext";
+import { useScroll } from "../context/scroll-context";
 
 import Feedback from "./Feedback";
 import NewsSection from "./News";
 import StoreLocator from "./StoreLocator";
 import SustainabilitySection from "./Sustainability";
-import TermsAndConditions from "./TermsAndConditions";
 import AboutUs from "./AboutUs";
 // import Contact from "./ContactForm";
 import { useLocation } from "react-router-dom";

@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import map from '../assets/images/maptracking.png';
 import os1 from '../assets/images/OS-1.png';
 import os2 from '../assets/images/OS-2.png';

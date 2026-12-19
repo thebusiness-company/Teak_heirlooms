@@ -2,10 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { fetchLatestBanner } from "../../services/shopBannerService";
 import M1 from "../../assets/images/shop/M1.png";
 import M2 from "../../assets/images/shop/M2.png";
-import { useNavigate } from "react-router-dom";
 
 const MainBanner = () => {
-  const navigate = useNavigate();
   const { data: banner, isLoading, error } = useQuery({
     queryKey: ["banner"],
     queryFn: fetchLatestBanner,

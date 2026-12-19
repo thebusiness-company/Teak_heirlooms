@@ -1,4 +1,4 @@
-import React from 'react';
+import PropTypes from 'prop-types';
 import { useNavigate } from 'react-router-dom';
 
 const BlogCard = ({ blog }) => {
@@ -37,6 +37,15 @@ const BlogCard = ({ blog }) => {
       </div>
     </>
   );
+};
+
+BlogCard.propTypes = {
+  blog: PropTypes.shape({
+    id: PropTypes.oneOfType([PropTypes.string, PropTypes.number]).isRequired,
+    image: PropTypes.string,
+    title: PropTypes.string.isRequired,
+    content: PropTypes.string.isRequired,
+  }).isRequired,
 };
 
 export default BlogCard;

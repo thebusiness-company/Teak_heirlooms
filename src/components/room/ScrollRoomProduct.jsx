@@ -46,14 +46,12 @@ const ScrollRoomProduct = () => {
    const productCount = NewInProducts.length;
 
   const settings = {
-    infinite: true,
     speed: 500,
     // FIXED layout
     slidesToShow: 4,
 
     // BEHAVIOR changes based on count
     infinite: productCount > 4,
-    arrows: productCount > 4,
     swipe: productCount > 1,
 
     slidesToScroll: 1,

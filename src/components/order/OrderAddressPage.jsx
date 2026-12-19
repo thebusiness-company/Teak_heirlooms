@@ -1,9 +1,9 @@
 // src/pages/OrderAddressPage.jsx
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import AddressForm from "./AddressForm";
 import api from "../../api";
-import { useToast } from "../../context/ToastContext";
+import { useToast } from "../../context/toast-context";
 
 const OrderAddressPage = () => {
   const { showSuccess, showError } = useToast();
@@ -16,7 +16,7 @@ const OrderAddressPage = () => {
 
   const navigate = useNavigate();
 
-  const fetchCart = async () => {
+  const fetchCart = useCallback(async () => {
     try {
       const response = await api.get(`/get_cart?cart_code=${cart_code}`);
       const subtotal = response.data.items.reduce(
@@ -27,21 +27,21 @@ const OrderAddressPage = () => {
     } catch (error) {
       console.error("Error fetching cart:", error);
     }
-  };
+  }, [cart_code]);
 
-  const fetchUserAddresses = async () => {
+  const fetchUserAddresses = useCallback(async () => {
     try {
       const response = await api.get("get_user_addresses/");
       setUserAddresses(response.data);
     } catch (error) {
       console.error("Error fetching addresses:", error);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchCart();
     fetchUserAddresses();
-  }, []);
+  }, [fetchCart, fetchUserAddresses]);
 
   const handleDeleteAddress = async (id) => {
     try {

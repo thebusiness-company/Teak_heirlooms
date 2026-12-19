@@ -1,4 +1,3 @@
-import React from 'react';
 import Banner from './Banner';
 import Wrapper from './Wrapper';
 import DBASection from "../../components/DesignSolution/DBASection";

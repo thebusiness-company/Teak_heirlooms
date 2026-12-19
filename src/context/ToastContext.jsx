@@ -1,9 +1,8 @@
-import { createContext, useContext, useState, useCallback } from "react";
+import { useState, useCallback } from "react";
 import { nanoid } from "nanoid";
 import PropTypes from "prop-types";
 import Toast from "../components/ui/Toast"; // Adjust the path based on your project structure
-
-const ToastContext = createContext();
+import { ToastContext } from "./toast-context";
 
 export const ToastProvider = ({ children }) => {
   const [toasts, setToasts] = useState([]);
@@ -35,8 +34,6 @@ export const ToastProvider = ({ children }) => {
     </ToastContext.Provider>
   );
 };
-export const useToast = () => useContext(ToastContext);
-
 ToastProvider.propTypes = {
   children: PropTypes.node.isRequired,
 };

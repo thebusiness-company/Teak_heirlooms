@@ -2,7 +2,7 @@
 import { useContext, useState } from "react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import api, { API_URL } from "../api";
-import { AuthContext } from "../context/AuthContext";
+import { AuthContext } from "../context/auth-context";
 import { useGoogleLogin } from "@react-oauth/google";
 import axios from 'axios';
 import google from "../assets/images/google.svg";

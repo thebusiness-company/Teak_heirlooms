@@ -37,8 +37,6 @@ const BestSeller = () => {
   // Filter only top-selling products
   const NewInProducts = products?.filter((product) => product.newin) || [];
   console.log(NewInProducts, "New In Products");
-  // Hide arrows if there are fewer than 4 products
-  const showArrows = NewInProducts.length >= 4;
   const productCount = NewInProducts.length;
 
   const settings = {

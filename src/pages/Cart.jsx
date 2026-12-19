@@ -3,7 +3,7 @@ import api, { API_URL } from "../api";
 import { loadScript } from "../utils/razorpay";
 import AddressForm from "../components/order/AddressForm";
 import { useNavigate } from "react-router-dom";
-import { useToast } from "../context/ToastContext";
+import { useToast } from "../context/toast-context";
 
 const Cart = () => {
   const { showSuccess, showError } = useToast();

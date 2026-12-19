@@ -1,4 +1,3 @@
-import React from "react";
 import DH from "../../assets/images/design/dhsection.webp";
 import { useNavigate } from "react-router-dom";
 

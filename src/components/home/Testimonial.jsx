@@ -1,4 +1,3 @@
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import PropTypes from 'prop-types';
 import { useEffect,useState } from "react";
 import Slider from "react-slick";
@@ -55,7 +54,7 @@ export default function TestimonialCarousel() {
     try{
       const data = await getTestimonials();
       setTestimonials(data);
-    }catch (error){
+    }catch{
       setError(true);
     }finally {
       setLoading(false);

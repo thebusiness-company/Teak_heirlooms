@@ -1,10 +1,9 @@
-// src/context/AuthContext.js
-import { createContext, useEffect, useState } from "react";
+// src/context/AuthContext.jsx
+import { useEffect, useState } from "react";
 import PropTypes from "prop-types";
 import { jwtDecode } from "jwt-decode";
 import api from "../api";
-
-export const AuthContext = createContext(false);
+import { AuthContext } from "./auth-context";
 
 export const AuthProvider = ({ children }) => {
   const [isAuthenticated, setIsAuthenticated] = useState(false);

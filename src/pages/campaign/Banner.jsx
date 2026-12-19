@@ -1,4 +1,3 @@
-import React from 'react';
 import banner from '../../assets/images/campaign/camp-banner.webp';
 
 const Banner = () => {

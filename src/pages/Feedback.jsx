@@ -28,12 +28,12 @@ const FeedbackForm = () => {
         "mN9qUH1GZJVpsCA9M" // Replace with your EmailJS public key
       )
       .then(
-        (response) => {
+        () => {
           setStatus("Feedback sent successfully!");
           setEmail("");
           setMessage("");
         },
-        (error) => {
+        () => {
           setStatus("Failed to send feedback. Try again later.");
         }
       );

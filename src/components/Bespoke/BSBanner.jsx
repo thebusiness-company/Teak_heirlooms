@@ -1,4 +1,3 @@
-import React from "react";
 import { useNavigate } from "react-router-dom";
 import img from "../../assets/images/Bespoke/bespoke-banner.webp";
 const BSBanner = () => {
