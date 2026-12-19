@@ -294,11 +294,12 @@ const InteriorGallery = ( { galleryRef } ) => {
                 <div key={item.id}>
                   <figure
                     className={`th-slide ${activeSlide === i ? "is-active" : ""}`}
-                    aria-hidden={activeSlide === i ? undefined : "true"}
+                    inert={activeSlide !== i}
                   >
                     <div className="aspect-[4/5] w-full overflow-hidden sm:aspect-[16/10]">
                       <button
                         type="button"
+                        tabIndex={activeSlide === i ? 0 : -1}
                         onClick={() => setSelectedPhoto(item)}
                         aria-label={`View ${item.title} interior image`}
                         className="block h-full w-full cursor-zoom-in"

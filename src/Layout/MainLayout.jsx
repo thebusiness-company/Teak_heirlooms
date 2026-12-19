@@ -8,8 +8,7 @@ import PropTypes from 'prop-types';
 
 const MainLayout = ({numCartItems}) => {
   return (
-    <>
-    <div id="root">
+    <div className="flex flex-col min-h-screen">
       <Navbar numCartItems={numCartItems}/>
       <ToastContainer
         position="top-right"
@@ -23,13 +22,11 @@ const MainLayout = ({numCartItems}) => {
         pauseOnHover
         theme="light"
       />
-      <div className="main-content">
+      <main className="main-content">
         <Outlet/>
-      </div>
+      </main>
     <Footer/>
     </div>
-
-    </>
   )
 }
 

@@ -28,10 +28,11 @@ const HomeBanner = () => {
           src={images[currentIndex]}
           width='1920'
           height='800'
-          alt="Banner"
+          alt="Handcrafted solid teak furniture by Teak Heirlooms"
           className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ease-in-out"
           loading={currentIndex === 0 ? "eager" : "lazy"}
-          fetchPriority={currentIndex === 0 ? "high" : "low"}        
+          decoding={currentIndex === 0 ? "sync" : "async"}
+          fetchPriority={currentIndex === 0 ? "high" : "low"}
           />
         {images[currentIndex] &&
           images[currentIndex] === "/images/banners/hp-1.webp" && (

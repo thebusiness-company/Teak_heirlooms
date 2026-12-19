@@ -1,12 +1,17 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { GoogleOAuthProvider } from "@react-oauth/google";
 
 import MainLayout from "./Layout/MainLayout";
 import ProtectedRoute from "./components/ui/ProtectedRoute";
+import RouteMeta from "./components/ui/RouteMeta";
 import api from "./api";
 import { AuthProvider } from "./context/AuthContext";
 import ScrollProvider from "./context/ScrollContext";
 import PageSkeleton from "./components/ui/PageSkeleton";
+
+const GOOGLE_CLIENT_ID =
+  "760079219750-4qfne3m532ocnulu0651s1aqgmm1boug.apps.googleusercontent.com";
 
 
 // Home & Shop
@@ -72,6 +77,7 @@ function App() {
     <AuthProvider>
       <ScrollProvider>
         <Router>
+          <RouteMeta />
           <Suspense fallback={<PageSkeleton />}>
             <Routes>
               <Route
@@ -97,8 +103,22 @@ function App() {
                 />
 
                 {/* Auth */}
-                <Route path="signup" element={<Signup />} />
-                <Route path="login" element={<Login />} />
+                <Route
+                  path="signup"
+                  element={
+                    <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
+                      <Signup />
+                    </GoogleOAuthProvider>
+                  }
+                />
+                <Route
+                  path="login"
+                  element={
+                    <GoogleOAuthProvider clientId={GOOGLE_CLIENT_ID}>
+                      <Login />
+                    </GoogleOAuthProvider>
+                  }
+                />
 
                 {/* Protected */}
                 <Route

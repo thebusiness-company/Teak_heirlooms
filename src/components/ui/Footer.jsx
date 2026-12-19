@@ -95,17 +95,19 @@ const Footer = () => {
                 href="https://www.instagram.com/teak.heirlooms?igsh=cnNudmhmM3p4ZHo="
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Follow Teak Heirlooms on Instagram"
                 className="text-2xl"
               >
-                <FaInstagramSquare />
+                <FaInstagramSquare aria-hidden="true" />
               </a>
               <a
                 href="https://www.facebook.com/share/1MJuQhxWym/?mibextid=wwXIfr"
                 target="_blank"
                 rel="noopener noreferrer"
+                aria-label="Follow Teak Heirlooms on Facebook"
                 className="text-2xl"
               >
-                <FaSquareFacebook />
+                <FaSquareFacebook aria-hidden="true" />
               </a>
             </div>
             <Link

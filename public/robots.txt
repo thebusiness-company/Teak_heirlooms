@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard/
+Disallow: /login
+Disallow: /signup
+Disallow: /cart
+Disallow: /profile
+Disallow: /orderaddress
+Disallow: /orderconfirmation
+Disallow: /orderstatus
+Disallow: /orderdetails
+
+Sitemap: https://teakheirlooms.com/sitemap.xml

@@ -75,17 +75,17 @@ const Navbar = ({ numCartItems }) => {
 
         {/* Icons */}
         <div className="flex items-center gap-6 xl:mr-2">
-          <Link to="/profile">
+          <Link to="/profile" aria-label="View your profile">
             <img
               src={profile}
-              alt="profile"
+              alt=""
               className="w-8 h-8 md:w-12 md:h-12 lg:w-10 lg:h-10"
             />
           </Link>
-          <Link to="/cart" className="relative">
+          <Link to="/cart" className="relative" aria-label="View shopping cart">
             <img
               src={cart}
-              alt="cart"
+              alt=""
               className="w-8 h-8 md:w-12 md:h-12 lg:w-10 lg:h-10"
             />
             {numCartItems > 0 && (
@@ -113,6 +113,7 @@ const Navbar = ({ numCartItems }) => {
         }`}
       > */}
       <div
+        inert={!menuOpen}
         className={`fixed top-0 right-0 w-[70vw] max-w-sm h-full bg-[#EDEAE5] text-[#9C0300] z-40 transition-transform duration-300 ease-in-out ${
           menuOpen ? "translate-x-0" : "translate-x-full"
         }`}
