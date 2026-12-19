@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import PropTypes from "prop-types";
+import api from "../../api";
 
 const TIMELINE_OPTIONS = [
   "Immediate",
@@ -41,6 +42,9 @@ export default function InteriorContactForm( { contactRef } ) {
   const [values, setValues] = useState(EMPTY_FORM);
   const [errors, setErrors] = useState({});
   const [attempted, setAttempted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [referenceId, setReferenceId] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -51,12 +55,15 @@ export default function InteriorContactForm( { contactRef } ) {
     const { name, value } = e.target;
     const next = { ...values, [name]: value };
     setValues(next);
+    if (submitError) setSubmitError("");
     if (attempted) setErrors(validate(next));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
     setAttempted(true);
+    setSubmitError("");
     const found = validate(values);
     setErrors(found);
     const firstInvalid = Object.keys(found)[0];
@@ -64,15 +71,65 @@ export default function InteriorContactForm( { contactRef } ) {
       document.getElementById(`id-${firstInvalid}`)?.focus();
       return;
     }
-    // TODO (backend handoff): submit `values` to the real enquiry endpoint here.
-    // Intentionally frontend-only: nothing is sent anywhere.
-    setSubmitted(true);
+
+    const payload = {
+      name: values.name.trim(),
+      phone: values.phone.trim(),
+      location: values.location.trim(),
+      timeline: values.timeline,
+      message: values.message.trim(),
+    };
+
+    setSubmitting(true);
+    try {
+      const response = await api.post("v1/interior-design/enquiries/", payload);
+      if (response.status === 201) {
+        setReferenceId(response.data?.reference_id || "");
+        setSubmitted(true);
+      } else {
+        setSubmitError("We could not submit your enquiry. Please try again.");
+      }
+    } catch (err) {
+      const status = err.response?.status;
+      const data = err.response?.data;
+      if (status === 400 && data && typeof data === "object") {
+        const fieldErrors = {};
+        for (const key of ["name", "phone", "location", "timeline", "message"]) {
+          if (Array.isArray(data[key]) && data[key].length > 0) {
+            fieldErrors[key] = data[key][0];
+          } else if (typeof data[key] === "string") {
+            fieldErrors[key] = data[key];
+          }
+        }
+        if (Object.keys(fieldErrors).length > 0) {
+          setErrors(fieldErrors);
+          const firstServerInvalid = Object.keys(fieldErrors)[0];
+          document.getElementById(`id-${firstServerInvalid}`)?.focus();
+        } else {
+          setSubmitError(
+            data.detail || "Please check your details and try again."
+          );
+        }
+      } else if (status === 429) {
+        setSubmitError(
+          "Too many submissions from your connection. Please try again later."
+        );
+      } else {
+        setSubmitError(
+          "Something went wrong while submitting your enquiry. Please try again."
+        );
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const resetForm = () => {
     setValues(EMPTY_FORM);
     setErrors({});
     setAttempted(false);
+    setSubmitError("");
+    setReferenceId("");
     setSubmitted(false);
   };
 
@@ -148,12 +205,11 @@ export default function InteriorContactForm( { contactRef } ) {
                 <p className="text-3xl font-light md:text-4xl font-infant">
                   Thank you, {values.name.trim()}. We will get back to you soon.
                 </p>
-                {/* <p
-                  className="mt-4 max-w-lg text-base leading-relaxed text-[#360100]/75"
-                >
-                  Online submission is still being set up, so this enquiry has
-                  not been sent to Teak Heirlooms yet.
-                </p> */}
+                {referenceId && (
+                  <p className="mt-4 text-sm text-[#360100]/75">
+                    Reference ID: <span className="font-mono">{referenceId}</span>
+                  </p>
+                )}
                 <button
                   type="button"
                   onClick={resetForm}
@@ -225,12 +281,23 @@ export default function InteriorContactForm( { contactRef } ) {
                     />,
                   )}
                 </div>
+                {submitError && (
+                  <div className="sm:col-span-2">
+                    <p
+                      role="alert"
+                      className="border border-[#9C0300]/40 bg-[#9C0300]/5 px-4 py-3 text-sm text-[#9C0300]"
+                    >
+                      {submitError}
+                    </p>
+                  </div>
+                )}
                 <div className="sm:col-span-2">
                   <button
                     type="submit"
-                    className="w-full bg-[#9C0300] px-10 py-4 text-base text-white transition-colors duration-300 hover:bg-[#360100] sm:w-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9C0300] cursor-pointer"
+                    disabled={submitting}
+                    className="w-full bg-[#9C0300] px-10 py-4 text-base text-white transition-colors duration-300 hover:bg-[#360100] disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#9C0300] cursor-pointer"
                   >
-                    Request a consultation
+                    {submitting ? "Submitting..." : "Request a consultation"}
                   </button>
                 </div>
               </form>
