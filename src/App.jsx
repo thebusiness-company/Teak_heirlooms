@@ -15,6 +15,8 @@ const ShopPage = lazy(() => import("./components/shop/ShopPage"));
 const RTShipPage = lazy(() => import("./components/RTShip/RTShipPage"));
 const DesignSolution = lazy(() => import("./components/DesignSolution/DesignSolution"));
 const BeSpokePage = lazy(() => import("./components/Bespoke/BeSpokePage"));
+const InteriorDesign = lazy(() => import("./components/InteriorDesign/InteriorDesign"));
+
 
 // Product & Category
 const ProductDetail = lazy(() => import("./components/product/ProductDetail"));
@@ -82,8 +84,9 @@ function App() {
                 {/* Shop */}
                 <Route path="shop" element={<ShopPage />} />
                 <Route path="RDship" element={<RTShipPage />} />
-                <Route path="design_solution" element={<DesignSolution />} />
+                <Route path="design-solution" element={<DesignSolution />} />
                 <Route path="Bfurniture" element={<BeSpokePage />} />
+                <Route path="interior-design" element={<InteriorDesign />} />
 
                 {/* Category & Product */}
                 <Route path="Category/:category" element={<Category />} />
@@ -133,7 +136,10 @@ function App() {
                 <Route path="page" element={<Page />} />
                 <Route path="contact" element={<ContactForm />} />
                 <Route path="blogs/:id" element={<BlogView />} />
-                <Route path="shipping-delivery" element={<ShippingandDelivery />} />
+                <Route
+                  path="shipping-delivery"
+                  element={<ShippingandDelivery />}
+                />
                 <Route path="terms" element={<TermsAndConditions />} />
                 <Route path="campaign" element={<Campaign />} />
 

@@ -116,11 +116,11 @@ const RoomHotspotGallery = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="px-4 py-8 max-w-screen-2xl mx-auto">
-      <h2 className="text-3xl font-bold mb-3 px-2 font-infant">
+    <div className="px-4 py-8 w-full max-w-[90%] mx-auto">
+      <h2 className="text-3xl xl:text-4xl 2xl:text-5xl font-bold mb-4 2xl:mb-5 px-2 font-infant">
         Retreat in Refined Comfort
       </h2>
-      <p className="mb-8 max-w-5xl px-2">
+      <p className="mb-8 px-2 lg:text-lg 2xl:text-2xl">
         A bedroom is more than a place to sleep, it’s where the day begins and
         ends. Our custom bedroom pieces bring warmth, intimacy, and beauty into
         this sacred space. Designed with your comfort in mind, and built with
@@ -190,7 +190,7 @@ const RoomHotspotGallery = () => {
       {/* Desktop View */}
       <div className="hidden md:flex flex-row gap-4 mt-8">
         {/* Left Column - Room 1 */}
-        <div className="relative w-1/2 h-[600px]">
+        <div className="relative w-1/2 h-[600px] 2xl:h-[800px]">
           <img
             src={images[0].src}
             alt={images[0].alt}
@@ -218,7 +218,7 @@ const RoomHotspotGallery = () => {
         </div>
 
         {/* Right Column with 2columns */}
-        <div className="flex flex-row gap-4 w-2/3 h-[600px]">
+        <div className="flex flex-row gap-4 w-2/3 h-[600px] 2xl:h-[800px]">
           {/* 1st column: Room 2 (60%) + Room 4 (40%) */}
           <div className="flex flex-col gap-4 h-full w-1/2">
             {/* Room 2 */}

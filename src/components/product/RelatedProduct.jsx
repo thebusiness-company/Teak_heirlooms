@@ -23,7 +23,7 @@ const RelatedProduct = ({ category, slug }) => {
   console.log("Filtered Related Products:", relatedProducts);
 
   return (
-    <div className="p-4">
+    <div className="w-full max-w-[90%] mx-auto">
       <h2 className="text-3xl font-semibold mb-4 font-infant text-[#3B493F]">Related Products</h2>
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {relatedProducts.length > 0 ? (

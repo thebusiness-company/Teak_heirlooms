@@ -19,26 +19,25 @@ const Navbar = ({ numCartItems }) => {
     { to: "/", label: "Home" },
     { to: "/shop", label: "Shop" },
     { to: "/RDship", label: "Ready to Ship" },
-    { to: "/design_solution", label: "Design Solution" },
+    { to: "/interior-design", label: "Interior Design" },
     { to: "/Bfurniture", label: "Bespoke Furniture" },
   ];
 
   return (
-    <nav className="bg-white px-2 sm:px-4 md:px-6 lg:px-10 py-2 flex items-center justify-between md:gap-2 lg:gap-0 h-16 sm:h-20 md:h-26 shadow-md z-50 relative">
-      
+    <nav className="bg-white px-2 sm:px-4 md:px-6 lg:px-8 xl:px-10 py-2 flex items-center justify-between md:gap-2 xl:gap-0 h-16 sm:h-20 lg:h-26 shadow-md z-50 relative">
       {/* Logo */}
       <div className="flex-shrink-0">
         <NavLink to="/">
           <img
             src={Logo}
             alt="Teak Heirlooms Logo"
-            className="h-8 sm:h-10 md:h-8 lg:h-16 w-auto"
+            className="h-8 sm:h-10 md:h-8 lg:h-12 xl:h-16 w-auto"
           />
         </NavLink>
       </div>
 
       {/* Desktop Links */}
-      <div className="hidden md:flex md:items-center gap-4 lg:gap-10 font-bold text-sm sm:text-base md:text-lg lg:text-xl text-[#9C0300]">
+      <div className="hidden md:flex md:items-center gap-4 lg:gap-6 xl:gap-10 font-bold text-sm sm:text-base md:text-lg lg:text-xl text-[#9C0300]">
         {navLinks.map(({ to, label }) => (
           <NavLink
             key={to}
@@ -48,14 +47,15 @@ const Navbar = ({ numCartItems }) => {
                 isActive
                   ? "bg-[#9C0300] text-white"
                   : "hover:bg-[#9C0300] hover:text-white"
-              } lg:h-20 lg:mb-6 md:pt-6 lg:pt-10`
+              }  lg:mb-6 md:pt-6 lg:pt-10`
             }
           >
-            <p className="px-3 py-2 rounded leading-snug text-sm lg:text-base">{label}</p>
+            <p className="px-3 py-2 rounded leading-snug text-sm lg:text-base">
+              {label}
+            </p>
           </NavLink>
         ))}
       </div>
-
 
       {/* Right Section */}
       <div className="flex items-center gap-6 sm:gap-4 md:gap-6 lg:gap-8">
@@ -67,7 +67,7 @@ const Navbar = ({ numCartItems }) => {
         ) : (
           <button
             onClick={() => navigate("/login")}
-            className="hidden md:inline-block bg-[#9C0300] text-white md:px-4 md:py-1 lg:px-6 py-1.5 text-sm sm:text-base"
+            className="hidden md:inline-block bg-[#9C0300] text-white md:px-4 md:py-1 lg:px-6 py-1.5 text-sm sm:text-base md:rounded-2xl"
           >
             Login
           </button>
@@ -125,7 +125,9 @@ const Navbar = ({ numCartItems }) => {
               onClick={closeMenu}
               className={({ isActive }) =>
                 `w-full text-center px-4 py-2 rounded transition ${
-                  isActive ? "bg-[#9C0300] text-white" : "hover:bg-[#9C0300] hover:text-white"
+                  isActive
+                    ? "bg-[#9C0300] text-white"
+                    : "hover:bg-[#9C0300] hover:text-white"
                 }`
               }
             >

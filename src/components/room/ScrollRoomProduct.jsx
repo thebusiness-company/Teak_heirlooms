@@ -9,23 +9,29 @@ import NextArrowIcon from "../../assets/images/Right.png";
 import PropTypes from "prop-types";
 
 const CustomPrevArrow = ({ onClick }) => (
-  <button 
-  onClick={ onClick } 
-  className="absolute left-[-20px] top-[120px] transform -translate-y-1/2 z-10 bg-white  shadow-md p-1">
-    <img src={PrevArrowIcon} 
-    alt="Prev-Arrow"  
-    className="w-6 h-6 md:w-8 md:h-8"/>
+  <button
+    onClick={onClick}
+    className="absolute -left-[11px] md:left-[2px] top-[85px] md:top-[165px] lg:top-[105px] xl:top-[125px] 2xl:top-[185px] transform -translate-y-1/2 z-10 bg-white  shadow-md p-1"
+  >
+    <img
+      src={PrevArrowIcon}
+      alt="Prev-Arrow"
+      className="w-6 h-6 md:w-8 md:h-8"
+    />
   </button>
 );
 CustomPrevArrow.propTypes = { onClick: PropTypes.func.isRequired };
 
 const CustomNextArrow = ({ onClick }) => (
-  <button 
-  onClick={ onClick }
-  className="absolute right-[-20px] top-[120px] transform -translate-y-1/2 z-10 bg-white shadow-md p-1">
-    <img src={NextArrowIcon} 
-    alt="Prev-Arrow" 
-    className="w-6 h-6 md:w-8 md:h-8"/>
+  <button
+    onClick={onClick}
+    className="absolute -right-[11px] md:right-[2px] top-[85px] md:top-[165px] lg:top-[105px] xl:top-[125px] 2xl:top-[185px] transform -translate-y-1/2 z-10 bg-white shadow-md p-1"
+  >
+    <img
+      src={NextArrowIcon}
+      alt="Prev-Arrow"
+      className="w-6 h-6 md:w-8 md:h-8"
+    />
   </button>
 );
 CustomNextArrow.propTypes = { onClick: PropTypes.func.isRequired };
@@ -37,19 +43,40 @@ const ScrollRoomProduct = () => {
 
   const NewInProducts = products?.filter((product) => product.newin) || [];
 
+   const productCount = NewInProducts.length;
+
   const settings = {
     infinite: true,
     speed: 500,
-    slidesToShow:4,
-    slidesToScroll:1,
-    arrows:true,
+    // FIXED layout
+    slidesToShow: 4,
+
+    // BEHAVIOR changes based on count
+    infinite: productCount > 4,
+    arrows: productCount > 4,
+    swipe: productCount > 1,
+
+    slidesToScroll: 1,
+    arrows: true,
     swipeToSlide: true,
-    prevArrow: <CustomPrevArrow/>,
-    nextArrow: <CustomNextArrow/>,
-     responsive: [
-      { breakpoint: 1280, settings: { slidesToShow: 3 } },
-      { breakpoint: 1024, settings: { slidesToShow: 2 } },
-      { breakpoint: 640, settings: { slidesToShow: 1 } },
+    prevArrow: <CustomPrevArrow />,
+    nextArrow: <CustomNextArrow />,
+    responsive: [
+      // { breakpoint: 1280, settings: { slidesToShow: 3 } },
+      {
+        breakpoint: 1024,
+        settings: {
+          slidesToShow: 2,
+          infinite: productCount > 2,
+        },
+      },
+      {
+        breakpoint: 768,
+        settings: {
+          slidesToShow: 2,
+          infinite: productCount > 2,
+        },
+      },
     ],
   };
 
@@ -62,22 +89,29 @@ const ScrollRoomProduct = () => {
   }
 
   return (
-    <div className="max-w-8xl mx-auto text-center px-10 py-10">
-
+    <div className="w-full max-w-[90%] mx-auto text-center py-10">
       {NewInProducts.length > 0 ? (
         <div className="relative">
           <Slider ref={sliderRef} {...settings}>
-            {NewInProducts.map(( product ) =>(
-              <div key={product.slug} >
-                <Link to={`/product/${product.slug}`} className="block bg-white p-4 rounded shadow">
-                  <div className="w-full h-[200px] flex items-center justify-center overflow-hidden ">
+            {NewInProducts.map((product) => (
+              <div key={product.slug} className="md:px-3">
+                <Link
+                  to={`/product/${product.slug}`}
+                  className="block bg-white p-2 md:p-4 rounded"
+                >
+                  <div className="w-full aspect-square flex items-center justify-center overflow-hidden ">
                     <img
-                      src={product.images[0]?.image || "/path/to/fallback-image.jpg"}
+                      src={
+                        product.images[0]?.image ||
+                        "/path/to/fallback-image.jpg"
+                      }
                       alt={product.name}
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <h3 className="text-lg font-medium mt-4 truncate text-[#9C0300]">{product.name}</h3>
+                  <h3 className="text-lg font-medium mt-4 truncate text-[#9C0300]">
+                    {product.name}
+                  </h3>
                   <p className=" font-semibold">₹ {product.price}</p>
                 </Link>
               </div>

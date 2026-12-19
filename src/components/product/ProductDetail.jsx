@@ -130,8 +130,8 @@ useEffect(() => {
     prevArrow: <PrevArrow />,
     nextArrow: <NextArrow />,
     responsive: [
-      { breakpoint: 1024, settings: { slidesToShow: Math.min(colors.length, 3) } },
-      { breakpoint: 768, settings: { slidesToShow: 3 } },
+      { breakpoint: 1024, settings: { slidesToShow: Math.min(colors.length, 2) } },
+      { breakpoint: 767, settings: { slidesToShow: 3 } },
     ],
   };
   
@@ -140,9 +140,9 @@ useEffect(() => {
 
   return (
     <>
-      <div className="p-4 md:p-8 max-w-7xl mx-auto font-sans grid grid-cols-1 md:grid-cols-3 gap-6 overflow-x-hidden">
+      <div className="p-2 mt-4 mb-4 w-full max-w-[90%] md:max-w-[96%] lg:max-w-[90%] mx-auto font-sans grid grid-cols-1 md:grid-cols-3 gap-6 overflow-x-hidden">
         {/* Column 1 */}
-        <div className="space-y-6 md:mr-6">
+        <div className="space-y-6 md:mr-4">
           <div className="flex flex-col md:flex-row md:items-end gap-6">
             <h1 className="text-3xl font-bold">{product.name}</h1>
             {!product.in_stock && (
@@ -197,16 +197,16 @@ useEffect(() => {
             <div className="relative">
               <Slider
                 {...colorSliderSettings}
-                className="border pl-12 rounded-2xl"
+                className="border rounded-2xl px-10 md:px-6"
               >
                 {colors.map((color, index) => (
                   <div
                     key={index}
-                    className="flex flex-col items-center justify-center cursor-pointer"
+                    className="flex flex-col items-center justify-center cursor-pointer px-2"
                     onClick={() => setSelectedColor(color)}
                   >
                     <div
-                      className={`w-16 h-8 mt-2 ${
+                      className={`w-16 md:w-14 h-8 mt-2 ${
                         selectedColor === color
                           ? "border-2 border-black"
                           : "border border-gray-300"
@@ -221,7 +221,7 @@ useEffect(() => {
           )}
 
           {/* Quantity & Price */}
-          <div className="flex items-center gap-32 md:gap-12 lg:gap-32 mx-4">
+          <div className="flex items-center gap-32 md:gap-8 lg:gap-12 xl:gap-32 mx-4">
             <p>Qty:</p>
             <input
               type="number"
@@ -231,7 +231,7 @@ useEffect(() => {
               className="border p-2 w-12 text-center"
             />
           </div>
-          <div className="flex gap-32 md:gap-12 lg:gap-32 mx-4">
+          <div className="flex gap-32 md:gap-8 lg:gap-12 xl:gap-32 mx-4">
             <p>Price</p>
             <p className="text-2xl font-semibold">
               ₹ {product.price?.toFixed(2) || "N/A"}
@@ -245,15 +245,15 @@ useEffect(() => {
               !product.in_stock
                 ? "bg-gray-400 hover:cursor-not-allowed"
                 : inCart
-                ? "cursor-default"
-                : "cursor-pointer hover:bg-red-700 transition-colors duration-300"
+                  ? "cursor-default"
+                  : "cursor-pointer hover:bg-red-700 transition-colors duration-300"
             }`}
           >
             {!product.in_stock
               ? "Out of Stock"
               : inCart
-              ? "ADDED TO CART"
-              : "ADD TO CART"}
+                ? "ADDED TO CART"
+                : "ADD TO CART"}
           </button>
           {!product.in_stock && (
             <div className="text-center mt-2">
@@ -282,7 +282,7 @@ useEffect(() => {
             <button
               onClick={() =>
                 setCurrentImage(
-                  (currentImage - 1 + images.length) % images.length
+                  (currentImage - 1 + images.length) % images.length,
                 )
               }
               className="absolute left-[-40px] top-1/2 transform -translate-y-1/2 p-2 rounded-full"

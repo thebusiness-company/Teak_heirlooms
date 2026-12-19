@@ -85,12 +85,12 @@ const BSservice = () => {
         <div className=" mt-6 w-full max-w-[90%] mx-auto">
           <Slider {...settings}>
             {products.map((product) => (
-              <div key={product.id} className="px-2">
+              <div key={product.id} className="px-2 lg:px-4">
                 <div className="relative">
                   <img
                     src={product.image}
                     alt={product.title}
-                    className="w-full h-55  object-cover object-bottom "
+                    className="w-full aspect-square object-cover object-bottom "
                   />
                   <div className="absolute bottom-0 w-full bg-gradient-to-t from-[#3B493F] to-transparent p-4 text-white text-center font-semibold text-xl md:text-3xl font-infant">
                     {product.title}
